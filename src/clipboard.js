@@ -18,7 +18,7 @@ const powershellArgs = [
   "-NoLogo", "-NoProfile", "-NonInteractive", "-Sta", "-EncodedCommand",
   Buffer.from(powershellScript, "utf16le").toString("base64"),
 ]
-const maxOsc52Length = 100_000
+const maxOsc52Bytes = 75_000
 
 /** Run a clipboard writer without retaining pipes in its background daemon. */
 export function runCommand(command, args, text, env, signal, timeoutMs = 5000) {
@@ -124,10 +124,10 @@ export function createClipboardWriter({
     // best-effort, not proof that a clipboard was updated. Remote sessions send
     // directly to the client terminal.
     if (terminal && (remote || !backend)) {
-      const encoded = Buffer.from(text, "utf8").toString("base64")
-      if (encoded.length > maxOsc52Length) {
+      if (Buffer.byteLength(text, "utf8") > maxOsc52Bytes) {
         throw new Error("Clipboard terminal delivery exceeds the OSC 52 limit (75 KB of UTF-8 text)")
       }
+      const encoded = Buffer.from(text, "utf8").toString("base64")
       const osc = `\x1b]52;c;${encoded}\x07`
       const sequence = env.TMUX ? `\x1bPtmux;\x1b${osc}\x1b\\` : osc
       stdout.write(sequence)

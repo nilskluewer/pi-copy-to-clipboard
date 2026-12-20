@@ -128,6 +128,7 @@ test("machine/print modes disable OSC 52 even when stdout is a terminal", async 
 test("OSC 52 boundary is measured in UTF-8 bytes, not JS characters", async () => {
   const h = harness({ stdout: { isTTY: true, write: () => {} } })
   await h.write("a".repeat(75_000))
+  await h.write("🌍".repeat(18_750))
   await assert.rejects(h.write("a".repeat(75_001)), /exceeds/)
   await assert.rejects(h.write("🌍".repeat(18_751)), /exceeds/)
 })

@@ -1,8 +1,6 @@
 # @nilskluewer/pi-copy-to-clipboard
 
-A Pi extension that lets the model copy exact text, commands, and code to the system clipboard without executing it.
-
-This is useful with clipboard managers such as Maccy.
+Copy exact text, commands, and code from the Pi coding agent to the system clipboard without executing them. Works on macOS, Windows, Linux, and WSL, including with clipboard managers such as Maccy.
 
 ## Install
 

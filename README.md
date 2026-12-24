@@ -1,5 +1,8 @@
 # @nilskluewer/pi-copy-to-clipboard
 
+[![npm version](https://img.shields.io/npm/v/@nilskluewer/pi-copy-to-clipboard?style=for-the-badge)](https://www.npmjs.com/package/@nilskluewer/pi-copy-to-clipboard)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
+
 Copy exact text, commands, and code from the Pi coding agent to the system clipboard without executing them. Works on macOS, Windows, Linux, and WSL, including with clipboard managers such as Maccy.
 
 ## Install
